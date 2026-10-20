@@ -2,25 +2,23 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// https://astro.build/config
 export default defineConfig({
-	integrations: [
-		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
-			],
-		}),
-	],
+  integrations: [
+    starlight({
+      title: 'Team MA 5951',
+      customCss: ['./src/styles/custom.css'],
+      social: [
+        { icon: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
+        { icon: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
+      ],
+      sidebar: [
+        { label: 'Home', link: '/' },
+        { label: 'About Us', link: '/about' },
+        { label: 'Our Robots', link: '/robots' },
+        { label: 'Outreach', link: '/outreach' },
+        { label: 'Achievements', link: '/achievements' },
+        { label: 'Sponsors & Contact', link: '/sponsors' },
+      ],
+    }),
+  ],
 });

@@ -1,0 +1,190 @@
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --team-red: #ed1c24;
+  --team-maroon: #821522;
+  --team-white: #ffffff;
+  --team-red-soft: #fdeaea;
+  --team-gray-bg: #f7f6f5;
+  --team-border: #e8e8e8;
+  --team-text: #1a1a1a;
+  --team-text-soft: #666;
+
+  --sl-color-accent: var(--team-red);
+  --sl-color-accent-low: #2a0a0d;
+  --sl-color-accent-high: #f8b4b8;
+  --sl-font: 'Inter', sans-serif;
+
+  --team-shadow: 0 2px 14px rgba(0,0,0,0.07);
+  --team-shadow-hover: 0 8px 24px rgba(130,21,34,0.16);
+  --team-radius: 16px;
+}
+
+body { line-height: 1.7; color: var(--team-text); }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+
+/* ===== Hero ===== */
+.team-hero {
+  background: linear-gradient(135deg, var(--team-maroon) 0%, var(--team-red) 100%);
+  padding: 4rem 2rem;
+  border-radius: var(--team-radius);
+  text-align: center;
+  color: var(--team-white);
+  box-shadow: var(--team-shadow);
+  margin-bottom: 3rem;
+}
+.team-hero h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--team-white);
+  margin: 0 0 0.5rem;
+}
+.team-hero p {
+  color: rgba(255,255,255,0.92);
+  font-size: 1.15rem;
+  margin: 0 auto;
+  max-width: 600px;
+}
+.team-hero-btn {
+  display: inline-block;
+  background: var(--team-white);
+  color: var(--team-maroon);
+  font-weight: 600;
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  margin-top: 1.8rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.team-hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+
+/* ===== Section title ===== */
+.team-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--team-text);
+  margin: 3rem 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--team-red-soft);
+}
+.team-section-title .team-ico { color: var(--team-red); font-size: 1.6rem; }
+
+/* ===== Cards ===== */
+.team-card {
+  background: var(--team-white);
+  border: 1px solid var(--team-border);
+  border-radius: var(--team-radius);
+  padding: 1.5rem;
+  box-shadow: var(--team-shadow);
+}
+.team-card strong { color: var(--team-maroon); font-size: 1.1rem; display: block; margin-bottom: 0.4rem; }
+.team-card p { margin: 0; color: var(--team-text-soft); }
+
+/* ===== Grids ===== */
+.team-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+.team-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+.team-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-block: 1.5rem; }
+@media (max-width: 720px) {
+  .team-grid-2, .team-grid-3, .team-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ===== Stats (team by numbers) ===== */
+.team-stat {
+  background: var(--team-white);
+  border: 1px solid var(--team-border);
+  border-radius: var(--team-radius);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: var(--team-shadow);
+}
+.team-stat .num { font-size: 2.4rem; font-weight: 800; color: var(--team-red); line-height: 1; }
+.team-stat .label { color: var(--team-text-soft); font-size: 0.95rem; margin-top: 0.4rem; }
+
+/* ===== Person card (leaders/members) ===== */
+.team-person {
+  background: var(--team-white);
+  border: 1px solid var(--team-border);
+  border-radius: var(--team-radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: var(--team-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.team-person:hover { box-shadow: var(--team-shadow-hover); transform: translateY(-4px); }
+.team-person .photo {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--team-red-soft);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.8rem; color: var(--team-red); font-size: 40px;
+}
+.team-person strong { color: var(--team-maroon); display: block; font-size: 1.05rem; }
+.team-person span { color: var(--team-text-soft); font-size: 0.9rem; }
+
+/* ===== Robot card ===== */
+.team-robot {
+  background: var(--team-white);
+  border: 1px solid var(--team-border);
+  border-radius: var(--team-radius);
+  overflow: hidden;
+  box-shadow: var(--team-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.team-robot:hover { box-shadow: var(--team-shadow-hover); transform: translateY(-4px); }
+.team-robot .img-ph {
+  height: 180px; background: var(--team-red-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--team-red); font-size: 48px;
+}
+.team-robot .body { padding: 1.25rem 1.5rem; }
+.team-robot .body strong { color: var(--team-maroon); display: block; font-size: 1.15rem; margin-bottom: 0.3rem; }
+.team-robot .body p { margin: 0; color: var(--team-text-soft); font-size: 0.95rem; }
+
+/* ===== Callout ===== */
+.team-callout {
+  background: var(--team-gray-bg);
+  border-radius: var(--team-radius);
+  padding: 1.75rem;
+  border-inline-start: 5px solid var(--team-red);
+  margin-block: 1.5rem;
+}
+.team-callout strong { color: var(--team-maroon); font-size: 1.15rem; }
+
+/* ===== Image placeholder ===== */
+.team-img-ph {
+  background: var(--team-red-soft);
+  border-radius: var(--team-radius);
+  min-height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--team-red); font-size: 44px;
+}
+
+/* ===== Gallery ===== */
+.team-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-block: 1.5rem; }
+@media (max-width: 720px) { .team-gallery { grid-template-columns: repeat(2, 1fr); } }
+.team-gallery .team-img-ph { min-height: 140px; font-size: 32px; }
+
+/* ===== Contact ===== */
+.team-contact-box {
+  background: var(--team-gray-bg);
+  border: 1px solid var(--team-border);
+  border-radius: var(--team-radius);
+  padding: 2rem;
+  text-align: center;
+  margin-block: 2rem;
+  box-shadow: var(--team-shadow);
+}
+.team-contact-box .icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--team-red-soft); color: var(--team-red);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 1rem;
+}
+.team-contact-box strong { display: block; font-size: 1.3rem; color: var(--team-maroon); }
+.team-contact-box .email { color: var(--team-maroon); font-weight: 700; font-size: 1.15rem; margin-top: 0.5rem; }
+
+/* hide Starlight auto title */
+h1#_top { display: none; }
