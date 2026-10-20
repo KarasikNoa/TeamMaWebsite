@@ -7,6 +7,7 @@ export default defineConfig({
     starlight({
       title: 'Team MA 5951',
       customCss: ['./src/styles/custom.css'],
+	  tableOfContents: false,
       social: [
         { icon: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
         { icon: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
