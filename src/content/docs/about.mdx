@@ -2,6 +2,7 @@
 title: About Us
 description: The story, vision, and people behind Makers Assemble 5951
 ---
+import Carousel from '../../components/Carousel.astro';
 
 <div class="team-hero">
   <h1>About Us</h1>
@@ -47,28 +48,7 @@ At the heart of the MA family is FRC Team 5951, which mentors all other MA teams
   </div>
 </div>
 
-<div class="team-section-title">
-  <i class="ti ti-star team-ico"></i>
-  Team Leaders
-</div>
 
-<div class="team-grid-3">
-  <div class="team-person">
-    <div class="photo"><i class="ti ti-user"></i></div>
-    <strong>Name</strong>
-    <span>Captain</span>
-  </div>
-  <div class="team-person">
-    <div class="photo"><i class="ti ti-user"></i></div>
-    <strong>Name</strong>
-    <span>Team Lead</span>
-  </div>
-  <div class="team-person">
-    <div class="photo"><i class="ti ti-user"></i></div>
-    <strong>Name</strong>
-    <span>Mentor</span>
-  </div>
-</div>
 
 <div class="team-section-title">
   <i class="ti ti-users-group team-ico"></i>
@@ -95,8 +75,10 @@ At the heart of the MA family is FRC Team 5951, which mentors all other MA teams
   Workshop & Competitions
 </div>
 
-<div class="team-gallery">
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-</div>
+<Carousel images={[
+  "/community/MathWOrk.JPG",
+  "/community/IDKWork.JPG",
+  "/community/EmWork.JPG",
+  "/community/compPit.JPG",
+  "/community/RoboComp.JPG",
+]} />

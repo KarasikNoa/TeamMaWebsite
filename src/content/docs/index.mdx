@@ -2,6 +2,7 @@
 title: Makers Assemble 5951
 description: Official website of FRC Team Makers Assemble 5951
 ---
+import Carousel from '../../components/Carousel.astro';
 
 <div class="team-hero">
   <h1>Makers Assemble 5951</h1>
@@ -51,10 +52,11 @@ We are Team Makers Assemble 5951 from Tichonet High School in Tel Aviv, Israel -
 </div>
 
 <div class="team-robot">
-  <div class="img-ph"><i class="ti ti-robot"></i></div>
+  <div class="robot-photo">
+      <img src="/community/5951robo26.jpg" alt="MA 5951 2026 season robot" />
+  </div>
   <div class="body">
-    <strong>2026 Season Robot</strong>
-    <p>A description of this season's robot and its main capabilities will go here.</p>
+    <strong>2026 Season Robot - MAgic</strong>
   </div>
 </div>
 
@@ -84,21 +86,10 @@ We are Team Makers Assemble 5951 from Tichonet High School in Tel Aviv, Israel -
 </div>
 
 We lead the way to empowering our community — through Festibotica, our Volunteering Project across special education schools, the Summer STEM Project, and more.
-
-<div class="team-gallery">
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-</div>
-
-<div class="team-section-title">
-  <i class="ti ti-heart-handshake team-ico"></i>
-  Our Sponsors
-</div>
-
-<div class="team-grid-4">
-  <div class="team-img-ph"><i class="ti ti-building"></i></div>
-  <div class="team-img-ph"><i class="ti ti-building"></i></div>
-  <div class="team-img-ph"><i class="ti ti-building"></i></div>
-  <div class="team-img-ph"><i class="ti ti-building"></i></div>
-</div>
+<Carousel images={[
+  "/community/Festibotica1.jpg",
+  "/community/Festibotica2.jpg",
+  "/community/volunteer1.jpg",
+  "/community/volunteer2.jpg",
+  "/community/volunteer3.jpg",
+]} />

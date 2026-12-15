@@ -1,0 +1,137 @@
+---
+interface Props {
+  images: string[];
+}
+const { images = [] } = Astro.props;
+---
+
+<div class="carousel" data-count={images.length}>
+  <div class="carousel-track">
+    {images.map((src, i) => (
+      <div class={i === 0 ? "carousel-slide active" : "carousel-slide"}>
+        <img src={src} alt={`Community photo ${i + 1}`} />
+      </div>
+    ))}
+  </div>
+
+  <button class="carousel-btn prev" aria-label="Previous">
+    <i class="ti ti-chevron-right"></i>
+  </button>
+  <button class="carousel-btn next" aria-label="Next">
+    <i class="ti ti-chevron-left"></i>
+  </button>
+
+  <div class="carousel-dots">
+    {images.map((_, i) => (
+      <button class={i === 0 ? "dot active" : "dot"} data-index={i} aria-label={`Go to photo ${i + 1}`}></button>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.carousel').forEach((carousel) => {
+    const slides = carousel.querySelectorAll('.carousel-slide');
+    const dots = carousel.querySelectorAll('.dot');
+    const prevBtn = carousel.querySelector('.prev');
+    const nextBtn = carousel.querySelector('.next');
+    let current = 0;
+    const total = slides.length;
+
+    function show(index) {
+      current = (index + total) % total;
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function next() { show(current + 1); }
+    function prev() { show(current - 1); }
+
+    nextBtn.addEventListener('click', () => { prev(); reset(); });
+    prevBtn.addEventListener('click', () => { next(); reset(); });
+    dots.forEach((d) => {
+      d.addEventListener('click', () => {
+        show(parseInt(d.getAttribute('data-index')));
+        reset();
+      });
+    });
+
+    let timer = setInterval(next, 4000);
+    function reset() {
+      clearInterval(timer);
+      timer = setInterval(next, 4000);
+    }
+  });
+</script>
+
+<style>
+  .carousel {
+    position: relative;
+    border-radius: var(--team-radius);
+    overflow: hidden;
+    box-shadow: var(--team-shadow);
+    margin-block: 1.5rem;
+    background: var(--team-maroon);
+  }
+  .carousel-track {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .carousel-slide.active { opacity: 1; }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.85);
+    color: var(--team-maroon);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+    z-index: 2;
+  }
+  .carousel-btn:hover { background: #fff; }
+  .carousel-btn.prev { right: 12px; }
+  .carousel-btn.next { left: 12px; }
+    .carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    line-height: 0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.15s ease;
+  }
+  .dot.active { background: var(--team-red); }
+</style>

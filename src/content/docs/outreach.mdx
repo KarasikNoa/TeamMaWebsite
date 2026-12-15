@@ -2,6 +2,7 @@
 title: Outreach
 description: Community activity and impact of Makers Assemble 5951
 ---
+import Carousel from '../../components/Carousel.astro';
 
 <div class="team-hero">
   <h1>Outreach</h1>
@@ -104,9 +105,10 @@ Makers lead the way to equality. Tel Aviv is one of Israel's most diverse cities
   <i class="ti ti-photo team-ico"></i>
   Photos
 </div>
-
-<div class="team-gallery">
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-  <div class="team-img-ph"><i class="ti ti-photo"></i></div>
-</div>
+<Carousel images={[
+  "/community/mac2.JPG",
+  "/community/Mac1.JPG",
+  "/community/idk.JPG",
+  "/community/bti1.JPG",
+  "/community/smth1.JPG",
+]} />
