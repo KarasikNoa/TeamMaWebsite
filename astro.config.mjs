@@ -9,9 +9,9 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
 	  tableOfContents: false,
       social: [
-        { icon: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
-        { icon: 'youtube', label: 'YouTube', href: 'https://youtube.com/' },
-      ],
+  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/makers_assemble_5951/' },
+  { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@MakersAssemble5951' },
+],
       sidebar: [
         { label: 'Home', link: '/' },
         { label: 'About Us', link: '/about' },
